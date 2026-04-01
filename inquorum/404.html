@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>InQuorum — Redirecting</title>
+    <script>
+      // GitHub Pages SPA redirect: stores the attempted path and redirects to index.html
+      // which picks it up via sessionStorage and uses history.replaceState.
+      // Set pathSegmentsToKeep = 1 if deploying to a project site (e.g., /repo-name/)
+      var pathSegmentsToKeep = 0;
+      var l = window.location;
+      sessionStorage.redirect = l.href;
+      l.replace(
+        l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
+        l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') + '/'
+      );
+    </script>
+  </head>
+  <body>
+    Redirecting&hellip;
+  </body>
+</html>
